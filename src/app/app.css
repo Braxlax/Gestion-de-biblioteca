@@ -1,0 +1,104 @@
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.24), transparent 28%),
+              radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.18), transparent 22%),
+              linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  color: #f8fafc;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 100%) !important;
+}
+
+.page-dashboard .navbar {
+  background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%) !important;
+}
+
+.page-usuarios .navbar {
+  background: linear-gradient(90deg, #9333ea 0%, #ec4899 100%) !important;
+}
+
+.page-cursos .navbar {
+  background: linear-gradient(90deg, #14b8a6 0%, #22c55e 100%) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #0ea5e9 100%);
+  border: none;
+}
+
+.page-dashboard .btn-primary {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+}
+
+.page-usuarios .btn-primary {
+  background: linear-gradient(135deg, #a855f7 0%, #f472b6 100%);
+}
+
+.page-cursos .btn-primary {
+  background: linear-gradient(135deg, #34d399 0%, #4ade80 100%);
+}
+
+.page-default .btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #0ea5e9 100%);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.nav-link {
+  color: rgba(248, 250, 252, 0.9) !important;
+}
+
+.nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+  color: #ffffff !important;
+}
+
+main.container {
+  min-height: calc(100vh - 80px);
+}
+
+.card {
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.card-body {
+  color: #e2e8f0;
+}
+
+.table {
+  color: #e2e8f0;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #0ea5e9 100%);
+  border: none;
+}
+
+.btn-outline-secondary {
+  border-color: rgba(148, 163, 184, 0.4);
+  color: #cbd5e1;
+}
+
+.alert {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
+}

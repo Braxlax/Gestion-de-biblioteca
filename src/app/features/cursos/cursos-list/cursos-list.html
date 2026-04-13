@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">{{ selectedCurso ? 'Editar curso' : 'Agregar curso' }}</h2>
+        <form [formGroup]="cursoForm" (ngSubmit)="guardarCurso()">
+          <div class="mb-3">
+            <label class="form-label">Nombre del curso</label>
+            <input class="form-control" formControlName="nombre" placeholder="Ej. Angular Básico" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" formControlName="descripcion" rows="3" placeholder="Descripción del curso"></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">{{ selectedCurso ? 'Actualizar curso' : 'Guardar curso' }}</button>
+            <button *ngIf="selectedCurso" class="btn btn-secondary" type="button" (click)="cancelarEdicion()">Cancelar</button>
+          </div>
+        </form>
+        <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Lista de Cursos</h2>
+        <p>Total cursos: {{ (cursos$ | async)?.length }}</p>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item" *ngFor="let c of cursos$ | async">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <strong>{{ c.nombre }}</strong><br>
+                <small class="text-muted">{{ c.descripcion }}</small>
+              </div>
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-outline-primary" (click)="editarCurso(c)">Editar</button>
+                <button type="button" class="btn btn-outline-danger" (click)="eliminarCurso(c.id)">Eliminar</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "username": "profesor",
+      "password": "123",
+      "rol": "profesor"
+    },
+    {
+      "id": 2,
+      "username": "estudiante",
+      "password": "123",
+      "rol": "estudiante"
+    },
+    {
+      "username": "edwards",
+      "password": "123",
+      "rol": "estudiante",
+      "id": 3
+    }
+  ],
+  "cursos": [
+    {
+      "nombre": "Base de datos",
+      "descripcion": "Curso detallado sobre base de datos",
+      "id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Angular",
+      "descripcion": "Curso sobre fundamentos de Angular"
+      
+    }
+  ],
+  "dashboard": [
+    {
+      "usuarioId": 3,
+      "cursoId": 1,
+      "fechaInscripcion": "2026-04-13",
+      "estado": "En progreso",
+      "id": 1
+    }
+  ]
+}

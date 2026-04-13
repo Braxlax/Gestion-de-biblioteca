@@ -1,0 +1,124 @@
+<div class="row">
+  <div class="col-lg-5 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Nueva matrícula</h2>
+        <form [formGroup]="matriculaForm" (ngSubmit)="agregarMatricula()">
+          <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <select class="form-select" formControlName="usuarioId">
+              <option value="" disabled>Selecciona un usuario</option>
+              <option *ngFor="let u of usuarios$ | async" [value]="u.id">{{ u.username }} ({{ u.rol }})</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Curso</label>
+            <select class="form-select" formControlName="cursoId">
+              <option value="" disabled>Selecciona un curso</option>
+              <option *ngFor="let c of cursos$ | async" [value]="c.id">{{ c.nombre }}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Fecha de inscripción</label>
+            <input class="form-control" type="date" formControlName="fechaInscripcion" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select class="form-select" formControlName="estado">
+              <option value="En progreso">En progreso</option>
+              <option value="Completado">Completado</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Crear matrícula</button>
+        </form>
+        <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <ng-container *ngIf="dashboardData$ | async as dashboardData">
+      <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+        <div class="col">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <p class="text-muted mb-1">Total matrículas</p>
+              <h3 class="card-title">{{ dashboardData.summary.total }}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <p class="text-muted mb-1">En progreso</p>
+              <h3 class="card-title">{{ dashboardData.summary.enProgreso }}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <p class="text-muted mb-1">Completadas</p>
+              <h3 class="card-title">{{ dashboardData.summary.completado }}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <p class="text-muted mb-1">Usuarios disponibles</p>
+              <h3 class="card-title">{{ dashboardData.summary.usuarios }}</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+              <h2 class="card-title mb-0">Dashboard</h2>
+              <p class="text-muted mb-0">Últimas matrículas y estado general del curso.</p>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" type="button" (click)="cargarDashboards()">Recargar</button>
+          </div>
+
+          <div *ngIf="dashboardData.list.length; else emptyDashboard">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>Usuario</th>
+                    <th>Curso</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let d of dashboardData.list">
+                    <td>{{ d.id }}</td>
+                    <td>{{ d.usuarioNombre }}</td>
+                    <td>{{ d.cursoNombre }}</td>
+                    <td>{{ d.fechaInscripcion }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="d.estado === 'Completado' ? 'bg-success' : 'bg-warning text-dark'">{{ d.estado }}</span>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminarMatricula(d.id)">Eliminar</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <ng-template #emptyDashboard>
+            <div class="alert alert-info mb-0">No hay matrículas registradas aún.</div>
+          </ng-template>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

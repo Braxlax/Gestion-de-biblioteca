@@ -1,0 +1,47 @@
+.login-page {
+  background: radial-gradient(circle at top, rgba(99, 102, 241, 0.35), transparent 30%),
+              linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  min-height: calc(100vh - 84px);
+  width: 100%;
+  padding: 3rem 0;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  border: none;
+  border-radius: 1.25rem;
+  background: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.22);
+}
+
+.login-card .form-control {
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+}
+
+.login-card .form-control:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.25);
+}
+
+.login-card .btn-primary {
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%);
+  border: none;
+}
+
+.login-card .card-body {
+  padding: 2rem;
+}
+
+.login-card .card-title,
+.login-card .text-muted {
+  color: #f8fafc;
+}
+
+.login-card label {
+  color: #cbd5e1;
+}
